@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website Animations</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0f1226;color:#fff;text-align:center;padding:48px 20px}
+h1{font-size:clamp(2rem,6vw,4rem);margin:0 0 8px}p{color:#c7cbff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;max-width:1050px;margin:36px auto}
+.card{background:#1b2044;border:1px solid #343b7a;border-radius:18px;padding:28px 18px;min-height:190px}
+.box{width:84px;height:84px;margin:8px auto 18px;border-radius:20px;background:linear-gradient(135deg,#7c5cff,#00d4ff)}
+button{background:#7c5cff;color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:700;cursor:pointer}button:hover{background:#00a8cc}
+.play-fade{animation:fade 1.1s ease both}.play-slide{animation:slide .9s cubic-bezier(.2,.9,.3,1.2) both}
+.play-zoom{animation:zoom .7s cubic-bezier(.2,1.6,.4,1) both}.float{animation:float 3s ease-in-out infinite}
+.glow{animation:glow 1.8s ease-in-out infinite}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slide{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+@keyframes zoom{0%{transform:scale(.2)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(2deg)}}
+@keyframes glow{0%,100%{box-shadow:0 0 8px #7c5cff}50%{box-shadow:0 0 42px #00d4ff}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<h1>Website Animations</h1><p>Open source (MIT) - free to use with credit. Click replay on any card.</p>
+<div class="grid">
+<section class="card"><div class="box demo play-fade" data-anim="play-fade"></div><h2>Fade In</h2><button>Replay</button></section>
+<section class="card"><div class="box demo play-slide" data-anim="play-slide"></div><h2>Slide Up</h2><button>Replay</button></section>
+<section class="card"><div class="box demo play-zoom" data-anim="play-zoom"></div><h2>Zoom Punch</h2><button>Replay</button></section>
+<section class="card"><div class="box float"></div><h2>Floating</h2><p>Loops gently forever.</p></section>
+<section class="card"><div class="box glow"></div><h2>Glow Pulse</h2><p>Pulsing neon shadow.</p></section>
+</div><button id="all">Replay all</button>
+<script>
+function replay(el){const c=el.dataset.anim;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
+document.querySelectorAll('.card button').forEach(b=>b.onclick=()=>replay(b.parentElement.querySelector('.demo')));
+document.getElementById('all').onclick=()=>document.querySelectorAll('.demo').forEach(replay);
+</script></body></html>
